@@ -13,8 +13,13 @@ public abstract class Moeda {
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
-        if (!(obj instanceof Moeda)) return false;
+        if (obj == null || getClass() != obj.getClass()) return false;
         Moeda other = (Moeda) obj;
-        return this.valor == other.valor;
+        return Double.compare(valor, other.valor) == 0;
+    }
+
+    @Override
+    public int hashCode() {
+        return 31 * getClass().hashCode() + Double.hashCode(valor);
     }
 }
