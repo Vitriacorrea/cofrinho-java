@@ -31,3 +31,6 @@ jobs:
           grep -F 'Total em reais: R$ 12.00' operacoes.txt
           grep -F 'Total em reais: R$ 7.00' operacoes.txt
           grep -F 'Saindo...' operacoes.txt
+          executar 1 1 abc 1 2 NaN 1 3 -1 1 1 0 1 9 1 1 2,50 4 0 > entradas.txt
+          test "$(grep -c 'Moeda ou valor inválido.' entradas.txt)" -eq 5
+          grep -F 'Total em reais: R$ 2.50' entradas.txt
