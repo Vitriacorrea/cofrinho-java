@@ -17,4 +17,11 @@ Um usuário adiciona moedas de diferentes tipos, remove uma delas e consulta o s
 Exercício desenvolvido durante a formação em Análise e Desenvolvimento de Sistemas. O objetivo é demonstrar fundamentos de programação, não oferecer uma aplicação financeira de produção.
 
 ## Execução
-Consulte os arquivos Java do projeto e utilize um JDK compatível com o código. A versão mínima do JDK e o comando de compilação ainda precisam ser verificados.
+Na raiz do projeto, com um JDK com suporte a módulos (Java 9 ou superior), compile os fontes em uma pasta separada e inicie o menu:
+
+```sh
+javac -encoding UTF-8 -d out -sourcepath src src/module-info.java src/cofrinho/Main.java
+java -cp out cofrinho.Main
+```
+
+Para conferir o fluxo, adicione uma moeda de 2 reais, liste as moedas e consulte o total. A opção `0` encerra o programa.
