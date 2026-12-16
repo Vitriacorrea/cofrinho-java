@@ -18,7 +18,8 @@ public class Main {
 
             int opcao;
             try {
-                opcao = Integer.parseInt(sc.nextLine());
+                if (!sc.hasNextLine()) return;
+                opcao = Integer.parseInt(sc.nextLine().trim());
             } catch (NumberFormatException e) {
                 System.out.println("Entrada inválida!");
                 continue;
@@ -26,29 +27,16 @@ public class Main {
 
             switch (opcao) {
                 case 1:
-                    System.out.println("Escolha a moeda: 1-Real 2-Dólar 3-Euro");
-                    int tipo = Integer.parseInt(sc.nextLine());
-                    System.out.print("Valor: ");
-                    double valor = Double.parseDouble(sc.nextLine());
-
-                    switch (tipo) {
-                        case 1: cofrinho.adicionar(new Real(valor)); break;
-                        case 2: cofrinho.adicionar(new Dolar(valor)); break;
-                        case 3: cofrinho.adicionar(new Euro(valor)); break;
-                        default: System.out.println("Moeda inválida.");
-                    }
-                    break;
                 case 2:
-                    System.out.println("Escolha a moeda para remover: 1-Real 2-Dólar 3-Euro");
-                    tipo = Integer.parseInt(sc.nextLine());
-                    System.out.print("Valor: ");
-                    valor = Double.parseDouble(sc.nextLine());
-
-                    switch (tipo) {
-                        case 1: cofrinho.remover(new Real(valor)); break;
-                        case 2: cofrinho.remover(new Dolar(valor)); break;
-                        case 3: cofrinho.remover(new Euro(valor)); break;
-                        default: System.out.println("Moeda inválida.");
+                    try {
+                        Moeda moeda = lerMoeda(sc);
+                        if (opcao == 1) {
+                            cofrinho.adicionar(moeda);
+                        } else {
+                            cofrinho.remover(moeda);
+                        }
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("Moeda ou valor inválido.");
                     }
                     break;
                 case 3:
@@ -64,6 +52,21 @@ public class Main {
                 default:
                     System.out.println("Opção inválida.");
             }
+        }
+    }
+    private static Moeda lerMoeda(Scanner sc) {
+        System.out.println("Escolha a moeda: 1-Real 2-Dólar 3-Euro");
+        if (!sc.hasNextLine()) throw new IllegalArgumentException();
+        int tipo = Integer.parseInt(sc.nextLine().trim());
+        if (tipo < 1 || tipo > 3) throw new IllegalArgumentException();
+        System.out.print("Valor: ");
+        if (!sc.hasNextLine()) throw new IllegalArgumentException();
+        double valor = Double.parseDouble(sc.nextLine().trim().replace(',', '.'));
+        if (!Double.isFinite(valor) || valor <= 0) throw new IllegalArgumentException();
+        switch (tipo) {
+            case 1: return new Real(valor);
+            case 2: return new Dolar(valor);
+            default: return new Euro(valor);
         }
     }
 }
